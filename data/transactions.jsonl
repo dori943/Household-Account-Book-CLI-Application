@@ -1,0 +1,11 @@
+{"id": "05875008", "type": "expense", "date": "2026-06-01", "amount": 1100, "category": "식비", "memo": "학교 편의점에서 물", "tags": "편의점"}
+{"id": "41a17d1d", "type": "expense", "date": "2026-06-01", "amount": 11440, "category": "식비", "memo": "언앨리셰프", "tags": "점,식사"}
+{"id": "4d50f99c", "type": "expense", "date": "2026-06-01", "amount": 4000, "category": "식비", "memo": "아마스빈 바나나 버블티", "tags": "간식,아마스빈"}
+{"id": "6ce3c98d", "type": "expense", "date": "2026-06-01", "amount": 10500, "category": "취미", "memo": "영화관 팝콘", "tags": "영화,팝콘"}
+{"id": "c0608f68", "type": "expense", "date": "2026-06-02", "amount": 28850, "category": "교통비", "memo": "6월 1/3", "tags": "통비"}
+{"id": "1f6858dd", "type": "expense", "date": "2026-06-03", "amount": 5174, "category": "생필품", "memo": "다이소", "tags": ""}
+{"id": "06eb144a", "type": "expense", "date": "2026-06-03", "amount": 17164, "category": "식비", "memo": "이마트", "tags": "장봄"}
+{"id": "2e89ee87", "type": "expense", "date": "2026-06-03", "amount": 5800, "category": "식비", "memo": "오빠 간식 앤티앤스", "tags": "간식"}
+{"id": "081702bd", "type": "expense", "date": "2026-06-03", "amount": 2000, "category": "식비", "memo": "오빠 아메리카노", "tags": "간식"}
+{"id": "8ea11f86", "type": "expense", "date": "2026-06-03", "amount": 67054, "category": "교통비", "memo": "제주학회 비행기", "tags": "비행기"}
+{"id": "d2893da0", "type": "expense", "date": "2026-06-05", "amount": 10500, "category": "식비", "memo": "subw 샌드위치", "tags": "점심,식사"}
