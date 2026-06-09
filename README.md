@@ -190,6 +190,39 @@ date,type,category,amount,memo,tags
 | 모델 | `models.py` | 도메인 데이터 객체 |
 | 공통 | `decorators.py`, `utils.py` | 예외 처리, 실행 로그, 출력 포맷 |
 
+[ CLI 계층 ] ───> [ 서비스 계층 ] ───> [ 저장소 계층 ] ───> [ 모델 계층 ]
+(화면/입출력)       (비즈니스 로직)       (데이터 입출력)       (데이터 구조)
+
+여기서 모델의 책임은 데이터의 구조를 정의함. 순수한 데이터 객체 (예: Transaction 클래스에 일자, 금액 등의 필드 정의). 즉, 다른 계층에 의존하지 않는 영역임.
+
+저장소의 책임은 데이터의 저장과 조회를 전담함.
+
+서비스는 프로그램의 '비즈니스 로직'을 처리함. 저장소와 모델을 조합해서 가계부의 기능을 수행하며, 지출을 추가할 때 현재 잔액보다 많으면 경고를 보낸다와 같은 규칙이 서비스 계층에 들어감.
+
+CLI는 사용자와의 입출력을 전담함. argparse코드나 print등이 여기에 해당하며, 사용자에게 인자를 받아 서비스에 넘겨주고, 서비스 계층이 돌려준 결과를 출력하는 역할을 함.
+
+### yield 기반 제너레이터와 스트리밍 처리 (Memory)
+기존 방식 (List 리턴) : open().readlines() 등으로 파일의 모든 테이터를 메모리에 한번에 올린 뒤 처리함. 
+제너레이터 방식 (yield): 데이터를 한 줄씩 읽어서 처리하고 바로 버림. 메모리에는 언제나 단 한 줄의 데이터만 올라감.
+
+### 타입 힌트를 통한 입출력 계약의 이점
+파이썬은 동적 타이핑 언어로, 각 함수마다 어떤 타입을 써야하는지 정하는 것이 유지보수 관리 측면에서도 편함.
+
+1. 실수 방지
+2. 개발 속도 향상(자동완성) : IDE가 txn이 transaction객체라는 것을 알기에 txn.뒤에 올 수 있는 필드를 알아서 추천해줌.
+
+아래는 typing의 List로 타입 힌트 계약을 명확히 한 코드임.
+```bash
+from typing import List
+from .models import Transaction
+
+def calculate_total(transactions: List[Transaction]) -> int:
+    total: int = 0
+    for txn in transactions:
+        total += txn.amount # 정적 분석기와 IDE가 txn.amount가 '숫자'임을 알고 자동완성해 줌
+    return total
+```
+
 ## 종료 코드
 
 | 코드 | 의미 |
